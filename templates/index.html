@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Book Recommendation System</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<nav class="navbar navbar-dark bg-primary">
+    <div class="container">
+        <a class="navbar-brand fs-2 fw-bold" href="/">
+            📚 Book Recommendation System
+        </a>
+    </div>
+</nav>
+
+<div class="container">
+
+    <!-- Search Box -->
+    <div class="search-box">
+
+        <form action="/recommend" method="POST" class="search-form">
+
+            <input
+                type="text"
+                name="book_name"
+                list="book_list"
+                placeholder="🔍 Search your favorite book..."
+                class="search-input"
+                value="{{ book_name | default('', true) }}"
+                required>
+
+            <datalist id="book_list">
+                {% for title in book_titles %}
+                    <option value="{{ title }}">
+                {% endfor %}
+            </datalist>
+
+            <button type="submit" class="search-button">
+                Recommend
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- Recommended Books -->
+    {% if recommended_books %}
+
+    <div class="result-title">
+        <h2>Recommended Books</h2>
+    </div>
+
+    <div class="books">
+
+        {% for book in recommended_books %}
+
+        <div class="book-card">
+            <img src="{{ book[2] }}">
+
+            <h3>{{ book[0] }}</h3>
+
+            <p><b>Author:</b> {{ book[1] }}</p>
+
+            <p>⭐ {{ book[3] }}</p>
+
+            <p>👥 {{ book[4] }} Ratings</p>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% endif %}
+
+    <!-- Book Not Found -->
+    {% if book_name and not recommended_books %}
+
+    <div class="result-title">
+        <h2>❌ Book Not Found</h2>
+
+        <p>Please try another book like:</p>
+
+        <p><b>Harry, Hobbit, Da Vinci, Mockingbird</b></p>
+    </div>
+
+    {% endif %}
+
+    <!-- Top 50 Popular Books -->
+    {% if popular_books %}
+
+    <div class="result-title">
+        <h2>🔥 Top 50 Popular Books</h2>
+    </div>
+
+    <div class="books">
+
+        {% for book in popular_books %}
+
+        <div class="book-card">
+            <img src="{{ book[2] }}">
+
+            <h3>{{ book[0] }}</h3>
+
+            <p><b>Author:</b> {{ book[1] }}</p>
+
+            <p><b>Ratings:</b> {{ book[3] }}</p>
+
+            <p><b>Average:</b> {{ "%.2f"|format(book[4]) }}</p>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+<footer class="footer">
+    <p>Developed by <strong>Padmavathi</strong> | Book Recommendation System</p>
+</footer>
+
+</body>
+
+</html>
